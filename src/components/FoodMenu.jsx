@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Wine, ArrowUpRight } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { FOOD_MENU } from '../data/restaurantData';
 
 function FoodMenu({ onSelectItem, globalSearch = '' }) {

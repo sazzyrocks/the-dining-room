@@ -1,4 +1,3 @@
-import React from 'react';
 import { X, Calendar } from 'lucide-react';
 
 function ItemModal({ item, onClose, onReserveForDish }) {

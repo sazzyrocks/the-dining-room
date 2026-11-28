@@ -1,5 +1,3 @@
-import React from 'react';
-import { RESTAURANT_INFO } from '../data/restaurantData';
 
 function ExperienceSection({ onBookTable }) {
   const pillars = [

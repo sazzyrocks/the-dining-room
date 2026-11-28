@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { RESTAURANT_INFO } from '../data/restaurantData';
 
 function Footer({ onNotify }) {
