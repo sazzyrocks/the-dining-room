@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Search, Menu, X, ArrowUpRight } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { Search, Menu, X } from 'lucide-react';
 import { RESTAURANT_INFO } from '../data/restaurantData';
 
 function Navbar({ onOpenBooking, searchQuery, onSearchChange }) {
@@ -99,6 +99,7 @@ function Navbar({ onOpenBooking, searchQuery, onSearchChange }) {
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle Navigation"
             aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation"
           >
             {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -107,7 +108,7 @@ function Navbar({ onOpenBooking, searchQuery, onSearchChange }) {
 
       {/* Mobile Menu Panel */}
       {mobileMenuOpen && (
-        <div className="mobile-nav-panel">
+        <div className="mobile-nav-panel" id="mobile-navigation">
           <form className="mobile-search-bar" onSubmit={handleSearchSubmit}>
             <Search size={15} />
             <input
