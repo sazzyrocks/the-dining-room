@@ -1,5 +1,4 @@
-import React, { useState } from 'react';
-import { Check, Calendar as CalendarIcon, Clock, Users, MapPin } from 'lucide-react';
+import { useState } from 'react';
 import { SEATING_ZONES, RESTAURANT_INFO } from '../data/restaurantData';
 
 function BookingSection({ onBookingSuccess }) {
@@ -13,6 +12,7 @@ function BookingSection({ onBookingSuccess }) {
   const [email, setEmail] = useState('');
   const [isConfirmed, setIsConfirmed] = useState(false);
   const [reservationCode, setReservationCode] = useState('');
+  const [formError, setFormError] = useState('');
 
   const timeSlots = [
     '5:15 PM', '5:45 PM', '6:30 PM', '7:15 PM', '8:00 PM', '8:45 PM', '9:30 PM'
@@ -21,9 +21,11 @@ function BookingSection({ onBookingSuccess }) {
   const handleBookingSubmit = (e) => {
     e.preventDefault();
     if (!fullName || !phone) {
-      alert('Please provide your name and contact phone number.');
+      setFormError('Please add your name and phone number so we can confirm the table.');
       return;
     }
+
+    setFormError('');
 
     const code = 'VV-' + Math.floor(1000 + Math.random() * 9000);
     setReservationCode(code);
@@ -47,7 +49,15 @@ function BookingSection({ onBookingSuccess }) {
     setPhone('');
     setEmail('');
     setSpecialNotes('');
+    setFormError('');
   };
+
+  const formattedDate = new Date(`${selectedDate}T12:00:00`).toLocaleDateString('en-US', {
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric'
+  });
 
   const activeZoneObj = SEATING_ZONES.find(z => z.id === selectedZone);
 
@@ -79,7 +89,7 @@ function BookingSection({ onBookingSuccess }) {
             <div className="confirmation-details-table">
               <div className="detail-row">
                 <span className="detail-label">Date &amp; Time</span>
-                <span className="detail-value">{selectedDate} &bull; {selectedTime}</span>
+                <span className="detail-value">{formattedDate} &bull; {selectedTime}</span>
               </div>
               <div className="detail-row">
                 <span className="detail-label">Party Size</span>
@@ -163,17 +173,19 @@ function BookingSection({ onBookingSuccess }) {
                 <label className="field-label">Seating Area</label>
                 <div className="zones-list-grid">
                   {SEATING_ZONES.map((zone) => (
-                    <div
+                    <button
                       key={zone.id}
+                      type="button"
                       className={`zone-item ${selectedZone === zone.id ? 'active' : ''}`}
                       onClick={() => setSelectedZone(zone.id)}
+                      aria-pressed={selectedZone === zone.id}
                     >
                       <div className="zone-item-head">
                         <h4>{zone.name}</h4>
                         <span className="zone-capacity">{zone.capacity}</span>
                       </div>
                       <p className="zone-item-desc">{zone.desc}</p>
-                    </div>
+                    </button>
                   ))}
                 </div>
               </div>
@@ -231,6 +243,10 @@ function BookingSection({ onBookingSuccess }) {
                 ></textarea>
               </div>
 
+              {formError && (
+                <p className="form-error" role="alert">{formError}</p>
+              )}
+
               <button type="submit" className="btn-primary-block">
                 Complete Reservation
               </button>
@@ -246,7 +262,7 @@ function BookingSection({ onBookingSuccess }) {
                 </div>
                 <div className="sidebar-item">
                   <span className="sidebar-label">Date</span>
-                  <span className="sidebar-val">{selectedDate}</span>
+                  <span className="sidebar-val">{formattedDate}</span>
                 </div>
                 <div className="sidebar-item">
                   <span className="sidebar-label">Time</span>
