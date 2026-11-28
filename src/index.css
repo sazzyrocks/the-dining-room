@@ -2,25 +2,25 @@
 
 :root {
   /* Exact Specified Palette: Minimal Luxury – Editorial Fine Dining */
-  --bg-page: #F7F5F0;              /* Primary Background: Warm Off-White */
+  --bg-page: #FCF7F3;              /* Primary Background: warm ivory */
   --bg-surface: #FFFFFF;           /* White */
-  --bg-card: #EFEBE3;              /* Card Background */
-  --bg-subtle: #EFEBE3;            /* Subtle Surface / Secondary */
+  --bg-card: #F4E7E3;              /* Card Background: blush */
+  --bg-subtle: #F4E7E3;            /* Subtle Surface / Secondary */
   
-  --text-primary: #292929;         /* Primary Text & Headings: Charcoal */
-  --text-secondary: #686868;       /* Secondary Text */
-  --text-muted: #88847D;           /* Muted Details */
+  --text-primary: #2C2025;         /* Primary Text & Headings: deep plum */
+  --text-secondary: #75666C;       /* Secondary Text */
+  --text-muted: #9D8B91;           /* Muted Details */
   
-  --accent-terracotta: #B96849;    /* Accent Colour: Terracotta */
-  --accent-terracotta-hover: #9F5438;
+  --accent-terracotta: #B84D62;    /* Accent Colour: berry rose */
+  --accent-terracotta-hover: #93384D;
   
-  --border-divider: #DDD8CF;       /* Borders & Dividers */
-  --border-strong: #C7C1B6;
-  --border-focus: #B96849;
+  --border-divider: #E8D9D7;       /* Borders & Dividers */
+  --border-strong: #D9C1C2;
+  --border-focus: #B84D62;
   
-  --btn-primary-bg: #292929;       /* Primary Button: Charcoal */
-  --btn-primary-text: #F7F5F0;
-  --btn-hover-bg: #B96849;         /* Button Hover: Terracotta */
+  --btn-primary-bg: #2C2025;       /* Primary Button: deep plum */
+  --btn-primary-text: #FCF7F3;
+  --btn-hover-bg: #B84D62;         /* Button Hover: berry */
   --btn-hover-text: #FFFFFF;
   
   --font-serif: 'Playfair Display', Georgia, serif;
@@ -31,6 +31,8 @@
   
   --transition-quick: 0.18s ease;
   --transition-smooth: 0.28s ease;
+  --shadow-soft: 0 18px 50px rgba(41, 41, 41, 0.07);
+  --shadow-lift: 0 24px 60px rgba(41, 41, 41, 0.12);
 }
 
 *, *::before, *::after {
@@ -44,6 +46,10 @@ html {
   color-scheme: light;
 }
 
+html, [id] {
+  scroll-margin-top: 96px;
+}
+
 body {
   font-family: var(--font-sans);
   background-color: var(--bg-page);
@@ -53,6 +59,15 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  color: #fff;
+  background: var(--accent-terracotta);
+}
+
+img {
+  max-width: 100%;
 }
 
 /* Scrollbar */
